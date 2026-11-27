@@ -1,0 +1,101 @@
+apply plugin: "com.android.application"
+apply plugin: "org.jetbrains.kotlin.android"
+
+android {
+    namespace "com.familyvault"
+    compileSdk 34
+    buildToolsVersion "34.0.0"
+
+    defaultConfig {
+        applicationId "com.familyvault"
+        minSdk 24
+        targetSdk 34
+        versionCode 1
+        versionName "1.0.0"
+    }
+
+    buildFeatures {
+        buildConfig = true
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    kotlinOptions {
+        jvmTarget = "17"
+    }
+
+    // Keystore credentials: read from environment variables or local.properties
+    // To set credentials, either set environment variables:
+    //   FAMILYVAULT_KEYSTORE_PASSWORD and FAMILYVAULT_KEY_PASSWORD
+    // or configure them in local.properties:
+    //   familyvault.keystore.password=your_password
+    //   familyvault.key.password=your_password
+    def localProperties = new Properties()
+    def localPropertiesFile = rootProject.file('local.properties')
+    if (localPropertiesFile.exists()) {
+        localPropertiesFile.withReader('UTF-8') { reader ->
+            localProperties.load(reader)
+        }
+    }
+
+    def fvKeystorePassword = System.getenv("FAMILYVAULT_KEYSTORE_PASSWORD") ?: localProperties.getProperty("familyvault.keystore.password", "familyvault2026")
+    def fvKeyAlias = System.getenv("FAMILYVAULT_KEY_ALIAS") ?: localProperties.getProperty("familyvault.key.alias", "familyvault")
+    def fvKeyPassword = System.getenv("FAMILYVAULT_KEY_PASSWORD") ?: localProperties.getProperty("familyvault.key.password", "familyvault2026")
+
+    signingConfigs {
+        debug {
+            storeFile file('familyvault.keystore')
+            storePassword = fvKeystorePassword
+            keyAlias = fvKeyAlias
+            keyPassword = fvKeyPassword
+        }
+        release {
+            storeFile file('familyvault.keystore')
+            storePassword = fvKeystorePassword
+            keyAlias = fvKeyAlias
+            keyPassword = fvKeyPassword
+        }
+    }
+
+    buildTypes {
+        debug {
+            signingConfig signingConfigs.debug
+        }
+        release {
+            signingConfig signingConfigs.release
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro"
+        }
+    }
+
+    packaging {
+        jniLibs {
+            useLegacyPackaging = true
+        }
+    }
+
+    applicationVariants.all { variant ->
+        variant.outputs.all {
+            outputFileName = "FamilyVault.apk"
+        }
+    }
+
+    lint {
+        checkReleaseBuilds false
+        abortOnError false
+    }
+}
+
+dependencies {
+    implementation "androidx.core:core-ktx:1.12.0"
+    implementation "androidx.appcompat:appcompat:1.6.1"
+    implementation "com.google.android.material:material:1.11.0"
+    implementation "androidx.biometric:biometric:1.1.0"
+    implementation "org.jetbrains.kotlin:kotlin-stdlib:1.9.24"
+    implementation "com.facebook.react:react-android:0.75.5"
+    implementation "com.facebook.react:hermes-android:0.75.5"
+    implementation "com.facebook.soloader:soloader:0.12.1"
+}

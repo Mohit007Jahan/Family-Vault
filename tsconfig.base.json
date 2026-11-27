@@ -1,0 +1,43 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "lib": ["ES2022", "DOM"],
+    "strict": true,
+    "noImplicitAny": true,
+    "strictNullChecks": true,
+    "strictFunctionTypes": true,
+    "strictBindCallApply": true,
+    "strictPropertyInitialization": true,
+    "noImplicitThis": true,
+    "alwaysStrict": true,
+    "noUnusedLocals": false,
+    "noUnusedParameters": false,
+    "exactOptionalPropertyTypes": false,
+    "noImplicitReturns": true,
+    "noFallthroughCasesInSwitch": true,
+    "noUncheckedIndexedAccess": true,
+    "noImplicitOverride": false,
+    "noPropertyAccessFromIndexSignature": false,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "declaration": true,
+    "declarationMap": true,
+    "sourceMap": true,
+    "composite": true,
+    "isolatedModules": true,
+    "baseUrl": ".",
+    "paths": {
+      "@familyvault/shared-types": ["packages/shared-types/src/index.ts"],
+      "@familyvault/domain": ["packages/domain/src/index.ts"],
+      "@familyvault/crypto": ["packages/crypto/src/index.ts"],
+      "@familyvault/storage": ["packages/storage/src/index.ts"],
+      "@familyvault/protocol": ["packages/protocol/src/index.ts"],
+      "@familyvault/transport": ["packages/transport/src/index.ts"],
+      "@familyvault/sync": ["packages/sync/src/index.ts"],
+      "@familyvault/core": ["packages/core/src/index.ts"]
+    }
+  }
+}

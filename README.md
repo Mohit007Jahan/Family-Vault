@@ -13,8 +13,8 @@
 [![Security: E2EE Signal Protocol](https://img.shields.io/badge/Security-Double%20Ratchet%20%2B%20X3DH-red.svg?style=for-the-badge&logo=signal)](docs/security_architecture.md)
 [![Zero Cloud: No Firebase](https://img.shields.io/badge/Cloud-Zero%20Cloud%20(No%20Firebase)-critical.svg?style=for-the-badge)](docs/privacy_architecture.md)
 [![Localization: English & বাংলা](https://img.shields.io/badge/Localization-EN%20%7C%20বাংলা%20(Bengali)-success.svg?style=for-the-badge)](packages/core/src/LocalizationService.ts)
-[![Release: Production APK (Android)](https://img.shields.io/badge/Release%20APK%20(Android)-v1.2.1%20(34.37%20MB)-orange.svg?style=for-the-badge)](FamilyVault.apk)
-[![Release: Production IPA (iOS)](https://img.shields.io/badge/Release%20IPA%20(iOS)-v1.2.1%20(2.68%20MB)-purple.svg?style=for-the-badge)](FamilyVault.ipa)
+[![Release: Production APK (Android)](https://img.shields.io/badge/Release%20APK%20(Android)-v1.0%20(34.37%20MB)-orange.svg?style=for-the-badge)](FamilyVault.apk)
+[![Release: Production IPA (iOS)](https://img.shields.io/badge/Release%20IPA%20(iOS)-v1.0.0%20(2.68%20MB)-purple.svg?style=for-the-badge)](FamilyVault.ipa)
 
 </div>
 
@@ -878,7 +878,7 @@ xcodebuild -workspace FamilyVault.xcworkspace -scheme FamilyVault -configuration
 ```
 
 > [!NOTE]
-> **Why is the Android APK 34 MB while the JavaScript Bundle IPA is ~2.8 MB?**
+> **Why is the Android APK 34 MB while the JavaScript Bundle IPA is ~2.8 MB if outr to build the IPA file in windows?**
 > - **Android APK (34.37 MB)**: Contains **4 complete architectures** (`lib/arm64-v8a`, `lib/armeabi-v7a`, `lib/x86`, `lib/x86_64`) of compiled native C++ `.so` libraries (Hermes, Folly, React Native JNI, Yoga) taking ~30 MB, plus ~3.5 MB of Dalvik bytecode (`classes.dex`), and the JavaScript bundle.
 > - **iOS Bundle IPA on Windows (2.68 MB)**: On Windows, the build scripts compile 100% of the TypeScript code, UI screens, Double Ratchet crypto, CRDT sync, and assets into `main.jsbundle` (5.2 MB raw, 2.68 MB zipped). However, Apple's proprietary C++/Swift compiler (`clang` targeting iOS Mach-O arm64) is strictly restricted to macOS.
 > - **Complete 25–35 MB iOS Binary with Mach-O Executable**: To compile the native Mach-O executable and Apple system frameworks, run the Xcode build on a Mac or push to GitHub to run our automated macOS workflow at [`.github/workflows/build-ios.yml`](.github/workflows/build-ios.yml) (running on GitHub's free Apple Silicon M1/M2 macOS runners).

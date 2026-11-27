@@ -1,0 +1,60 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Environment and Secrets (CRITICAL SECURITY)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.keystore
+*.jks
+*.mobileprovision
+
+# Testing & Coverage
+coverage/
+*.lcov
+.nyc_output
+
+# Build Artifacts
+dist/
+build/
+*.tsbuildinfo
+
+# Android Native
+apps/mobile/android/.gradle/
+apps/mobile/android/app/build/
+apps/mobile/android/build/
+*.apk
+*.aab
+
+# iOS Native
+apps/mobile/ios/Pods/
+apps/mobile/ios/build/
+*.ipa
+*.xcworkspace/xcuserdata
+*.xcuserdata
+
+# IDE & System Files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Local Scratch & Temporary Build Artifacts
+scratch/
+scratch_jar/
+scratch_soloader/
+scratch_step.txt
+temp_aar/
+temp_classes.dex
+familyvault-database.json
+.familyvault-keystore.json
+apk_info.json
+ipa_info.json
+inspect_current_logo_png.png

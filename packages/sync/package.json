@@ -1,0 +1,21 @@
+{
+  "name": "@familyvault/sync",
+  "version": "1.0.0",
+  "description": "Conflict-free synchronization engine, vector clocks, and Merkle reconciliation for FamilyVault",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "clean": "rimraf dist tsconfig.tsbuildinfo",
+    "test": "jest"
+  },
+  "dependencies": {
+    "@familyvault/shared-types": "^1.0.0",
+    "@familyvault/domain": "^1.0.0",
+    "@familyvault/crypto": "^1.0.0",
+    "@familyvault/transport": "^1.0.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.5.4"
+  }
+}

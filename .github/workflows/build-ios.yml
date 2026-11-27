@@ -1,0 +1,71 @@
+name: Build iOS Release IPA
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build-ios:
+    name: Compile Native iOS Mach-O Binary & Package IPA
+    runs-on: macos-14
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: 'npm'
+
+      - name: Install NPM Dependencies
+        run: npm ci
+
+      - name: Compile Monorepo TypeScript
+        run: npm run build
+
+      - name: Pre-bundle Metro JavaScript Bundle & Polyfills
+        run: |
+          node scripts/build_bundles.js ios
+          node scripts/patch-bundles.js
+
+      - name: Install CocoaPods
+        run: |
+          cd apps/mobile/ios
+          pod install --repo-update
+
+      - name: Compile Native iOS Executable via Xcode (arm64 Mach-O)
+        run: |
+          cd apps/mobile/ios
+          xcodebuild -workspace FamilyVault.xcworkspace \
+            -scheme FamilyVault \
+            -configuration Release \
+            -destination 'generic/platform=iOS' \
+            -archivePath build/FamilyVault.xcarchive \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            archive
+
+      - name: Package Full Native .ipa (Payload with Mach-O Binary)
+        run: |
+          cd apps/mobile/ios
+          mkdir -p build/Payload
+          cp -R build/FamilyVault.xcarchive/Products/Applications/FamilyVault.app build/Payload/
+          cd build
+          zip -qr ../../../FamilyVault.ipa Payload
+
+      - name: Verify IPA Artifact Integrity
+        run: |
+          ls -lh FamilyVault.ipa
+          shasum -a 256 FamilyVault.ipa
+          node scripts/check_ipa.js
+
+      - name: Upload Release IPA Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: FamilyVault-iOS-Release-IPA
+          path: FamilyVault.ipa
+          retention-days: 30

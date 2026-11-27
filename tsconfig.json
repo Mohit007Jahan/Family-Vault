@@ -1,0 +1,15 @@
+{
+  "extends": "./tsconfig.base.json",
+  "files": [],
+  "references": [
+    { "path": "./packages/shared-types" },
+    { "path": "./packages/domain" },
+    { "path": "./packages/crypto" },
+    { "path": "./packages/storage" },
+    { "path": "./packages/protocol" },
+    { "path": "./packages/transport" },
+    { "path": "./packages/sync" },
+    { "path": "./packages/core" },
+    { "path": "./apps/mobile" }
+  ]
+}

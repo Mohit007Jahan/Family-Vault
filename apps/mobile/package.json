@@ -1,0 +1,31 @@
+{
+  "name": "@familyvault/mobile",
+  "version": "1.0.0",
+  "private": true,
+  "description": "FamilyVault Mobile Application for Android and iOS",
+  "main": "index.js",
+  "scripts": {
+    "start": "react-native start",
+    "android": "react-native run-android",
+    "ios": "react-native run-ios",
+    "build": "tsc",
+    "clean": "rimraf dist tsconfig.tsbuildinfo"
+  },
+  "dependencies": {
+    "@familyvault/shared-types": "^1.0.0",
+    "@familyvault/domain": "^1.0.0",
+    "@familyvault/crypto": "^1.0.0",
+    "@familyvault/protocol": "^1.0.0",
+    "@familyvault/transport": "^1.0.0",
+    "@familyvault/sync": "^1.0.0",
+    "@familyvault/storage": "^1.0.0",
+    "@familyvault/core": "^1.0.0",
+    "react": "^18.3.1",
+    "react-native": "^0.75.2"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.4",
+    "@types/react-native": "^0.73.0",
+    "typescript": "^5.5.4"
+  }
+}

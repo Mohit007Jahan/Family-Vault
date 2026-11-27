@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>en</string>
+	<key>CFBundleDisplayName</key>
+	<string>Family Vault</string>
+	<key>CFBundleExecutable</key>
+	<string>FamilyVault</string>
+	<key>CFBundleIdentifier</key>
+	<string>com.familyvault.app</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleName</key>
+	<string>Family Vault</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>1.0.0</string>
+	<key>CFBundleSignature</key>
+	<string>????</string>
+	<key>CFBundleVersion</key>
+	<string>1</string>
+	<key>LSRequiresIPhoneOS</key>
+	<true/>
+	<key>NSCameraUsageDescription</key>
+	<string>Family Vault needs camera access to securely scan pairing QR codes and capture encrypted vault documents.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Family Vault needs photo access to securely import and encrypt family memories into your private vault.</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>Family Vault uses your location strictly for Emergency SOS alerts and optional family location sharing.</string>
+	<key>NSBluetoothAlwaysUsageDescription</key>
+	<string>Family Vault uses Bluetooth Low Energy for nearby peer-to-peer family discovery without internet.</string>
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>Family Vault uses local Wi-Fi and Bonjour for peer-to-peer encrypted family communication and synchronization.</string>
+	<key>NSFaceIDUsageDescription</key>
+	<string>Family Vault uses Face ID / Touch ID to unlock your secure family vault and authenticate sensitive operations.</string>
+	<key>UIRequiredDeviceCapabilities</key>
+	<array>
+		<string>arm64</string>
+	</array>
+	<key>UISupportedInterfaceOrientations</key>
+	<array>
+		<string>UIInterfaceOrientationPortrait</string>
+		<string>UIInterfaceOrientationLandscapeLeft</string>
+		<string>UIInterfaceOrientationLandscapeRight</string>
+	</array>
+	<key>UIViewControllerBasedStatusBarAppearance</key>
+	<false/>
+</dict>
+</plist>
