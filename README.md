@@ -13,7 +13,7 @@
 [![Security: E2EE Signal Protocol](https://img.shields.io/badge/Security-Double%20Ratchet%20%2B%20X3DH-red.svg?style=for-the-badge&logo=signal)](docs/security_architecture.md)
 [![Zero Cloud: No Firebase](https://img.shields.io/badge/Cloud-Zero%20Cloud%20(No%20Firebase)-critical.svg?style=for-the-badge)](docs/privacy_architecture.md)
 [![Localization: English & বাংলা](https://img.shields.io/badge/Localization-EN%20%7C%20বাংলা%20(Bengali)-success.svg?style=for-the-badge)](packages/core/src/LocalizationService.ts)
-[![Release: Production APK (Android)](https://img.shields.io/badge/Release%20APK%20(Android)-v1.0%20(34.37%20MB)-orange.svg?style=for-the-badge)](FamilyVault.apk)
+[![Release: Production APK (Android)](https://img.shields.io/badge/Release%20APK%20(Android)-v1.0.0%20(34.37%20MB)-orange.svg?style=for-the-badge)](FamilyVault.apk)
 [![Release: Production IPA (iOS)](https://img.shields.io/badge/Release%20IPA%20(iOS)-v1.0.0%20(2.68%20MB)-purple.svg?style=for-the-badge)](FamilyVault.ipa)
 
 </div>
